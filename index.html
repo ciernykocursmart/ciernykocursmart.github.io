@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kocur Developer Portfolio 🐾</title>
+    <meta name="description" content="Kocur Smart Studio is an independent game development studio specializing in cozy, fun, and relaxing arcade games featuring cats. Read about our games, privacy policy, and mission.">
+    <title>Kocur Smart Studio 🐾 | Indie Games</title>
     <!-- Google Playful Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,63 +14,264 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6576570287325527" crossorigin="anonymous"></script>
 
     <style>
+        :root {
+            --bg-color: #0c081d;
+            --surface: rgba(30, 21, 58, 0.45);
+            --surface-hover: rgba(45, 30, 80, 0.65);
+            --primary: #9b5de5;
+            --secondary: #f15bb5;
+            --accent: #fee440;
+            --text-main: #f5f6fa;
+            --text-muted: #a4b0be;
+        }
+
         body {
             font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #130f25 0%, #1e153a 50%, #0d0a1b 100%);
-            color: #f5f6fa;
+            background: linear-gradient(135deg, #0c081d 0%, #1e153a 50%, #0d0a1b 100%);
+            color: var(--text-main);
             margin: 0;
             padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            line-height: 1.6;
             min-height: 100vh;
+        }
+
+        nav {
+            background: rgba(12, 8, 29, 0.8);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(155, 93, 229, 0.2);
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        nav .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            padding: 100px 20px;
             text-align: center;
         }
-        .container {
-            max-width: 600px;
-            padding: 40px;
-            background: rgba(30, 21, 58, 0.45);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(155, 93, 229, 0.3);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-        }
-        h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(to right, #9b5de5, #f15bb5, #fee440);
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        p {
-            font-size: 1.1rem;
-            color: #a4b0be;
-            line-height: 1.5;
-            margin-bottom: 25px;
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 40px;
         }
-        .btn {
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 2px solid rgba(155, 93, 229, 0.3);
+            padding-bottom: 10px;
             display: inline-block;
-            background: linear-gradient(135deg, #9b5de5 0%, #7209b7 100%);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            box-shadow: 0 4px 15px rgba(155, 93, 229, 0.4);
-            transition: all 0.2s ease;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(155, 93, 229, 0.6);
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(155, 93, 229, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+            border-color: var(--primary);
+            box-shadow: 0 12px 40px 0 rgba(155, 93, 229, 0.3);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        .text-block {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(155, 93, 229, 0.2);
+        }
+
+        .text-block h2 {
+            color: var(--secondary);
+            margin-top: 0;
+        }
+
+        .text-block p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .text-block ul {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            padding-left: 20px;
+        }
+
+        .text-block ul li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(12, 8, 29, 0.9);
+            color: var(--text-muted);
+            border-top: 1px solid rgba(155, 93, 229, 0.2);
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Kocur Games 🐾🎮</h1>
-        <p>Welcome to Kocur developer space. We create cozy, fun arcade games for Windows, Web, and Mobile. Check out our titles in the Microsoft Store!</p>
-        <a href="https://github.com/ciernykocursmart" class="btn" target="_blank">Our GitHub Portfolio 🚀</a>
+
+    <nav>
+        <a href="#" class="logo">Kocur Smart Studio 🐾</a>
+        <div class="nav-links">
+            <a href="#about">About Us</a>
+            <a href="#games">Our Games</a>
+            <a href="#policy">Privacy Policy</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1>Welcome to Kocur Smart Studio</h1>
+        <p>We are a passionate independent game development studio dedicated to creating cozy, relaxing, and incredibly fun arcade experiences. Our games are designed to bring joy, challenge the mind, and of course, feature our favorite animals – cats!</p>
     </div>
+
+    <div class="container">
+        
+        <div id="about" class="text-block">
+            <h2>About Our Studio</h2>
+            <p>Founded with a love for feline friends and classic gaming mechanics, Kocur Smart Studio has grown into a creative hub for family-friendly entertainment. Our mission is to build games that are accessible to everyone, from casual players looking for a quick five-minute break to dedicated gamers seeking to master complex puzzles.</p>
+            <p>Our development philosophy centers around "cozy gaming." We believe that games should be a safe space to unwind. That's why our color palettes are carefully chosen to be easy on the eyes, our soundtracks are composed to soothe the soul, and our gameplay mechanics are intuitive yet rewarding. We actively develop for the Microsoft Store, bringing high-quality Progressive Web Apps (PWAs) and native experiences to Windows users worldwide.</p>
+            <p>At Kocur Smart Studio, we believe in transparent monetization. We offer a mix of free-to-play titles, premium upgrades, and ad-supported experiences, always ensuring that the core gameplay remains enjoyable and uninterrupted.</p>
+        </div>
+
+        <div id="games" style="text-align: center;">
+            <h2 class="section-title">Our Game Portfolio</h2>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Black Cat Snake 🐈‍⬛</h3>
+                <p>A modern, cozy twist on the classic snake genre. Navigate through beautifully designed neon mazes, collect white cat treats to grow your tail, and avoid crashing into obstacles. Featuring 20 handcrafted levels, responsive controls, and a relaxing aesthetic.</p>
+                <p><strong>Platform:</strong> Microsoft Store, Web</p>
+                <p><strong>Status:</strong> Live & Active Development</p>
+            </div>
+            <div class="card">
+                <h3>Black Cat Meow Solitaire 🃏</h3>
+                <p>Experience the timeless card game of Solitaire accompanied by a soothing, feline-themed interface. Whether you prefer Klondike, Spider, or FreeCell, our beautiful card decks and relaxing ambient sounds provide the perfect environment to train your brain.</p>
+                <p><strong>Platform:</strong> Microsoft Store</p>
+                <p><strong>Status:</strong> Live</p>
+            </div>
+            <div class="card">
+                <h3>Black Cat Minesweeper 💣</h3>
+                <p>Logic and deduction meet cute cats. Clear the board without triggering any hidden traps. With scalable difficulty levels, custom board sizes, and adorable animations upon winning, it's the classic Minesweeper you love, refined for the modern era.</p>
+                <p><strong>Platform:</strong> Microsoft Store</p>
+                <p><strong>Status:</strong> Live</p>
+            </div>
+            <div class="card">
+                <h3>Cat Pexeso & Runner 🏃‍♂️</h3>
+                <p>Test your memory with our delightful Cat Pexeso matching game, or challenge your reflexes in Black Cat Runner. Our diverse lineup of mini-games ensures that there is always something new and exciting to play when you need a quick break.</p>
+                <p><strong>Platform:</strong> Windows</p>
+                <p><strong>Status:</strong> Beta</p>
+            </div>
+        </div>
+
+        <div id="policy" class="text-block">
+            <h2>Privacy Policy & Terms of Service</h2>
+            <p><strong>Effective Date:</strong> July 14, 2026</p>
+            <p>At Kocur Smart Studio, we take your privacy seriously. This Privacy Policy describes how your personal information is collected, used, and shared when you play our games or visit our website.</p>
+            <ul>
+                <li><strong>Data Collection:</strong> We do not collect personally identifiable information (PII) such as names, addresses, or phone numbers unless you explicitly provide them to us for support purposes.</li>
+                <li><strong>Local Storage:</strong> Our games use local browser storage (such as IndexedDB and LocalStorage) to save your game progress, settings, and high scores directly on your device. This data is not transmitted to our servers.</li>
+                <li><strong>Third-Party Services:</strong> We may use third-party services such as Google AdSense for advertising and analytics. These services may use cookies or similar technologies to collect non-personal data about your interactions to serve relevant advertisements. You can manage your ad preferences directly through your Google Account settings.</li>
+                <li><strong>Children's Privacy:</strong> Our games are designed to be safe and family-friendly. We do not knowingly collect personal information from children under the age of 13.</li>
+                <li><strong>Updates:</strong> We may update this privacy policy from time to time in order to reflect changes to our practices or for other operational, legal, or regulatory reasons.</li>
+            </ul>
+            <p>By using our games and website, you agree to the collection and use of information in accordance with this policy.</p>
+        </div>
+
+        <div id="contact" class="text-block" style="text-align: center;">
+            <h2>Get In Touch</h2>
+            <p>Have a question, feedback, or need support with one of our games?</p>
+            <p>We'd love to hear from you. We are constantly updating our games based on community feedback.</p>
+            <a href="https://github.com/ciernykocursmart" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 1.2rem; font-weight: bold;">Follow us on GitHub</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Kocur Smart Studio. All rights reserved.</p>
+        <p>Made with 💜 for cat lovers.</p>
+    </footer>
+
 </body>
 </html>
